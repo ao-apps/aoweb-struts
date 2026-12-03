@@ -444,6 +444,12 @@ along with aoweb-struts.  If not, see <https://www.gnu.org/licenses/>.
                 Application does not use Blake3 or doFinalize.
                 -->
                 <exclude>CVE-2026-119078</exclude>
+                <!--
+                https://guide.sonatype.com/vulnerability/CVE-2026-132784?component-type=maven&component-name=org.conscrypt%2Fconscrypt-openjdk-uber
+                org.conscrypt:conscrypt-openjdk-uber:2.8.0 comes from com.google.cloud:libraries-bom:26.94.0
+                We will trust Google to make the necessary corrections, if any, to libraries-bom.
+                -->
+                <exclude>CVE-2026-132784</exclude>
               </excludeVulnerabilityIds>
             </configuration>
           </plugin>
