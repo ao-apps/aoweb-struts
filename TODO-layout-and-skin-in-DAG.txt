@@ -1,0 +1,78 @@
+Here is a clean, drop-in technical specification you can save directly into your SemanticCMS documentation or hand straight to your lead engineer or AI coding assistant.
+
+Canonical Tree Projection for Multi-Parent DAG Navigation
+
+
+Overview
+
+In a Directed Acyclic Graph (DAG) content model such as SemanticCMS, a single page may belong to multiple parent pages across different books or sections. Maintaining accurate navigation context (breadcrumbs and sibling sidebars) for human visitors without creating duplicate parameterized URLs for search engines requires projecting the DAG into a single canonical tree for crawlers while preserving stateful path context for users.
+
+1. Core Rules
+
+
+Rule 1: First Parent Is the Canonical Parent
+
+Every page defines an ordered set of parent references (PageRef).
+• Single-parent page (parents.size() == 1): That sole parent is the default/canonical parent.
+• Multi-parent page (parents.size() > 1): The first parent in the ordered set is designated as the default/canonical parent. All subsequent parents are secondary parents.
+
+Rule 2: Link Generation (currentParent → childPage)
+
+When rendering any navigation link from currentParent to childPage:
+
+Scenario	Query Parameter (?parent=)	rel="nofollow"	Crawler Behavior
+childPage has 0 or 1 parent	Omit	Omit	Followed; crawled as canonical tree
+childPage has >1 parent, and currentParent is the first (default) parent	Omit	Omit	Followed; crawled as canonical tree
+childPage has >1 parent, and currentParent is a secondary parent	Include (?parent=<currentParent>)	Include (rel="nofollow")	Ignored by crawlers; preserves path for humans
+
+
+Rule 3: Target Page Rendering & Head Metadata
+
+When rendering childPage upon request:
+1. Active Parent Resolution:
+	• Read the ?parent= request parameter.
+	• Validate that the requested parent exists in childPage.getParentRefs() (preventing arbitrary parameter injection).
+	• If valid, use that parent to render breadcrumbs and left-sidebar sibling navigation.
+	• If omitted or invalid, fall back to the first (default) parent.
+2. Canonical Link Element:
+	• Always emit <link rel="canonical" href="<clean-base-url>"> without the ?parent= query parameter, ensuring all external or shared links consolidate ranking signals onto the single canonical URL.
+3. Structured Data & Sitemaps:
+	• Emit JSON-LD BreadcrumbList entries representing all valid DAG paths so search engines understand multi-parent relationships without crawling duplicate HTML pages.
+	• List only clean, parameter-free canonical URLs in sitemap.xml.
+
+2. Reference Implementation (ao-fluent-html)
+
+java
+public static void writeChildLink(
+    WebSiteRequest req,
+    HttpServletResponse resp,
+    Page currentParent,
+    Page childPage,
+    FlowContent<?> flow
+) throws ServletException, IOException {
+  List<PageRef> parents = new ArrayList<>(childPage.getParentRefs());
+  boolean isMultiParent = parents.size() > 1;
+  boolean isDefaultParent = parents.isEmpty() || parents.get(0).equals(currentParent.getPageRef());
+
+  boolean includeParentParam = isMultiParent && !isDefaultParent;
+
+  Map<String, String> params = includeParentParam
+      ? Collections.singletonMap("parent", currentParent.getPageRef().toString())
+      : null;
+
+  String href = req.getEncodedUrl(childPage.getPageRef(), params, resp);
+
+  var anchor = flow.a().href(href);
+  if (includeParentParam) {
+    anchor.rel("nofollow");
+  }
+  anchor.__(childPage.getTitle());
+}
+Use code with caution.
+
+3. Architectural Benefits
+
+• Unambiguous Crawler Tree: Search engines traverse every node along its primary parent edge, receiving clean internal link equity with zero crawl-budget waste on parameterized duplicates.
+• Seamless User Context: Visitors browsing a secondary section or book retain their active breadcrumb trail and sidebar siblings when clicking into shared pages.
+• Zero URL Pollution: Single-parent pages and primary-parent paths never expose ?parent= parameters in the browser address bar.
+Would you like me to also write the matching active-parent resolver & <link rel="canonical"> head helper in Java so you have the complete two-way implementation ready for your new SemanticCMS Theme?
