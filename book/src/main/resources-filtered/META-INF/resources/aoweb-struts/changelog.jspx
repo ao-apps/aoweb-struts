@@ -37,7 +37,7 @@ along with aoweb-struts.  If not, see <https://www.gnu.org/licenses/>.
     shortTitle="Changelog"
     tocLevels="1"
     datePublished="2016-10-29T22:19:41-05:00"
-    dateModified="2025-12-30T13:42:11Z"
+    dateModified="2026-12-25T13:27:09Z"
   >
     <c:set var="latestRelease" value="2.0.0" />
     <c:if test="${
@@ -177,6 +177,23 @@ along with aoweb-struts.  If not, see <https://www.gnu.org/licenses/>.
           </li>
 
           <li>TODO: On next release, also publish relocations for old aoweb-struts-core, aoweb-struts-resources, and aoweb-struts-webapp.</li>
+          <li>
+            <p>
+              Now publishing release artifacts to <ao:a href="https://aorepo.org/">AORepo.org</ao:a> instead of
+              <ao:a href="https://central.sonatype.com/">Maven Central</ao:a>.  Per recently updated
+              <ao:a href="https://central.sonatype.org/publish/maven-central-publishing-limits/#what-changed">Maven Central Publishing Limits</ao:a>,
+              open-source components of a commercial nature require Maven Central Publisher Pro.
+            </p>
+            <p>
+              Our <ao:a href="https://aoindustries.com/aoserv/AOServIndex.ao">AOServ Platform</ao:a> is 100% open-source
+              and will remain so.  We do not merely publish connectors into a proprietary system.  The entire platform
+              is open-source.
+            </p>
+            <p>
+              We disagree with treating open-source artifacts as commercial publishing solely because they
+              support a commercial business, particularly when the platform they support is itself entirely open-source.
+            </p>
+          </li>
         </ul>
       </changelog:release>
     </c:if>
