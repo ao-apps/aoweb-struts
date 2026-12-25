@@ -450,6 +450,11 @@ along with aoweb-struts.  If not, see <https://www.gnu.org/licenses/>.
                 We will trust Google to make the necessary corrections, if any, to libraries-bom.
                 -->
                 <exclude>CVE-2026-132784</exclude>
+                <!--
+                https://guide.sonatype.com/vulnerability/CVE-2026-136121?component-type=maven&component-name=org.apache.velocity%2Fvelocity-engine-core
+                We do not use velocity and it is not a dependency either direct or transitive.
+                -->
+                <exclude>CVE-2026-136121</exclude>
               </excludeVulnerabilityIds>
             </configuration>
           </plugin>
