@@ -445,12 +445,6 @@ along with aoweb-struts.  If not, see <https://www.gnu.org/licenses/>.
                 -->
                 <exclude>CVE-2026-119078</exclude>
                 <!--
-                https://guide.sonatype.com/vulnerability/CVE-2026-132784?component-type=maven&component-name=org.conscrypt%2Fconscrypt-openjdk-uber
-                org.conscrypt:conscrypt-openjdk-uber:2.8.0 comes from com.google.cloud:libraries-bom:26.94.0
-                We will trust Google to make the necessary corrections, if any, to libraries-bom.
-                -->
-                <exclude>CVE-2026-132784</exclude>
-                <!--
                 https://guide.sonatype.com/vulnerability/CVE-2026-136121?component-type=maven&component-name=org.apache.velocity%2Fvelocity-engine-core
                 We do not use velocity and it is not a dependency either direct or transitive.
                 -->
@@ -1444,7 +1438,6 @@ along with aoweb-struts.  If not, see <https://www.gnu.org/licenses/>.
         <!-- No -devel: <groupId>jakarta.activation</groupId><artifactId>jakarta.activation-api-devel</artifactId> -->
         <!-- No -devel: <groupId>jakarta.el</groupId><artifactId>jakarta.el-api-devel</artifactId> -->
         <!-- No -devel: <groupId>jakarta.servlet.jsp.jstl</groupId><artifactId>jakarta.servlet.jsp.jstl-api-devel</artifactId> -->
-        <!-- No -devel: <groupId>org.javassist</groupId><artifactId>javassist-devel</artifactId> -->
         <!-- No -devel: <groupId>javax.annotation</groupId><artifactId>javax.annotation-api-devel</artifactId> -->
         <!-- No -devel: <groupId>org.slf4j</groupId><artifactId>jcl-over-slf4j-devel</artifactId> -->
         <!-- No -devel: <groupId>org.jspecify</groupId><artifactId>jspecify-devel</artifactId> -->
@@ -1805,9 +1798,6 @@ along with aoweb-struts.  If not, see <https://www.gnu.org/licenses/>.
         <scope>provided</scope>
       </dependency>
       <!-- jakartaee-web-profile-bom: <groupId>jakarta.servlet.jsp.jstl</groupId><artifactId>jakarta.servlet.jsp.jstl-api</artifactId> -->
-      <dependency>
-        <groupId>org.javassist</groupId><artifactId>javassist</artifactId><version>3.33.0-GA</version>
-      </dependency>
       <!-- com.google.cloud:libraries-bom: <groupId>javax.annotation</groupId><artifactId>javax.annotation-api</artifactId> -->
       <dependency>
         <groupId>org.slf4j</groupId><artifactId>jcl-over-slf4j</artifactId><version>2.0.20</version>
@@ -1884,7 +1874,7 @@ along with aoweb-struts.  If not, see <https://www.gnu.org/licenses/>.
         <scope>import</scope>
       </dependency>
       <dependency>
-        <groupId>com.google.cloud</groupId><artifactId>libraries-bom</artifactId><version>26.94.0</version>
+        <groupId>com.google.cloud</groupId><artifactId>libraries-bom</artifactId><version>26.97.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>

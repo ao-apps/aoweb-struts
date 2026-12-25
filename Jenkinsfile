@@ -138,7 +138,6 @@ binding.setVariable('upstreamProjects', [
   // No -devel: <groupId>jakarta.activation</groupId><artifactId>jakarta.activation-api-devel</artifactId>
   // No -devel: <groupId>jakarta.el</groupId><artifactId>jakarta.el-api-devel</artifactId>
   // No -devel: <groupId>jakarta.servlet.jsp.jstl</groupId><artifactId>jakarta.servlet.jsp.jstl-api-devel</artifactId>
-  // No -devel: <groupId>org.javassist</groupId><artifactId>javassist-devel</artifactId>
   // No -devel: <groupId>javax.annotation</groupId><artifactId>javax.annotation-api-devel</artifactId>
   // No -devel: <groupId>org.slf4j</groupId><artifactId>jcl-over-slf4j-devel</artifactId>
   // No -devel: <groupId>com.google.code.findbugs</groupId><artifactId>jsr305-devel</artifactId>
